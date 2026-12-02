@@ -1,0 +1,29 @@
+# Evidencias locales y variables de entorno sensibles
+private/
+.env
+*.env
+!*.env.example
+
+# Maven / Java
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Node / Frontend (preparado para fase posterior)
+frontend/node_modules/
+frontend/dist/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
