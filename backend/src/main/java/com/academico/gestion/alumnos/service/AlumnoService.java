@@ -7,6 +7,7 @@ import com.academico.gestion.alumnos.entity.Alumno;
 import com.academico.gestion.alumnos.entity.EstadoAlumno;
 import com.academico.gestion.alumnos.mapper.AlumnoMapper;
 import com.academico.gestion.alumnos.repository.AlumnoRepository;
+import com.academico.gestion.alumnos.repository.AlumnoSpecifications;
 import com.academico.gestion.auditoria.entity.TipoAccion;
 import com.academico.gestion.auditoria.service.AuditoriaService;
 import com.academico.gestion.common.dto.PageResponse;
@@ -33,9 +34,10 @@ public class AlumnoService {
 
     @Transactional(readOnly = true)
     public PageResponse<AlumnoResponse> listar(String termino, String carrera, EstadoAlumno estado, Pageable pageable) {
-        String filtroTermino = normalizarFiltro(termino);
-        String filtroCarrera = normalizarFiltro(carrera);
-        Page<Alumno> pagina = alumnoRepository.buscarConFiltros(filtroTermino, filtroCarrera, estado, pageable);
+        Page<Alumno> pagina = alumnoRepository.findAll(
+                AlumnoSpecifications.conFiltros(termino, carrera, estado),
+                pageable
+        );
         return PageResponse.from(pagina.map(alumnoMapper::toResponse));
     }
 
@@ -145,9 +147,5 @@ public class AlumnoService {
     private Alumno buscarEntidad(Long id) {
         return alumnoRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Alumno no encontrado con id: " + id));
-    }
-
-    private String normalizarFiltro(String valor) {
-        return (valor == null || valor.isBlank()) ? null : valor.trim();
     }
 }
