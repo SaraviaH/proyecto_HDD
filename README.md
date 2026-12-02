@@ -5,7 +5,7 @@ Proyecto full-stack desarrollado bajo el flujo **Git Flow** para demostrar el ci
 ## Arquitectura del Repositorio
 
 - `backend/`: API REST en **Java 21 + Spring Boot 3.4 + PostgreSQL** con arquitectura modular por capas, autenticación JWT, BCrypt, Flyway, MapStruct, Caffeine, OpenAPI/Swagger y pruebas automatizadas.
-- `frontend/`: Aplicación web en **React + Vite** (próxima etapa).
+- `frontend/`: Aplicación web en **React + Vite** conectada vía JWT al backend (siguiente etapa tras validar el backend).
 
 ## Módulos del Backend
 
