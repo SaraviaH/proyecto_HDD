@@ -5,6 +5,12 @@ spring:
   application:
     name: gestion-academica-backend
 
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+      - optional:file:proyecto_HDD/backend/.env[.properties]
+
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
